@@ -1,0 +1,37 @@
+[
+  {
+    "file": "delhi_early.geojson",
+    "url": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/9b4d1c2ece54cdeb6f5e8bad9ccad7844f783b17/Delhi/Delhi_Wards.geojson",
+    "bytes": 734870,
+    "sha256": "f331e967962383127eae891c01ed3f3762f2b029feb892641f2466787b3bed55",
+    "retrieved_utc": "2026-12-07T06:39:52.552816+00:00"
+  },
+  {
+    "file": "delhi_2017.json",
+    "url": "https://raw.githubusercontent.com/HindustanTimesLabs/shapefiles/e41de80ed6abdc45a4636301ec94f70731a6ef6b/city/delhi/ward/delhi_ward.json",
+    "bytes": 466453,
+    "sha256": "c2faf9a61a78b18f353fcbd6beb543cd525f5d6e2a86f59ab60fac396110bc47",
+    "retrieved_utc": "2026-12-07T06:39:52.875870+00:00"
+  },
+  {
+    "file": "delhi_2022.geojson",
+    "url": "https://data.bharatlas.com/admin/wards-delhi/wards_delhi.3d7daf2c.geojson",
+    "bytes": 14255743,
+    "sha256": "45432969efed241815286079998c52b16f430022ac31cf48f8014d0d8202d302",
+    "retrieved_utc": "2026-12-07T06:40:25.849294+00:00"
+  },
+  {
+    "file": "bharatlas.html",
+    "url": "https://bharatlas.com/view/wards_delhi",
+    "bytes": 122230,
+    "sha256": "c12a27a42bca0da2352131d87ef1aaeac58a28f4c6fa7ecb6ab95715d70154a8",
+    "retrieved_utc": "2026-12-07T06:40:14.802178+00:00"
+  },
+  {
+    "file": "ht-readme.md",
+    "url": "https://raw.githubusercontent.com/HindustanTimesLabs/shapefiles/e41de80ed6abdc45a4636301ec94f70731a6ef6b/city/delhi/ward/README.md",
+    "bytes": 301,
+    "sha256": "5a209d5bd3b38e2fae84a7ed678a23be2ffc1e88103a7292eb6fa602263a3067",
+    "retrieved_utc": "2026-12-07T06:39:53.061653+00:00"
+  }
+]

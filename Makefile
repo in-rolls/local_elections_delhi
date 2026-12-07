@@ -12,9 +12,11 @@ build:
 	$(PYTHON) scripts/parse_cycles.py --root .
 	$(PYTHON) scripts/build_cycles.py
 	$(PYTHON) scripts/build_persistence.py
+	$(PYTHON) scripts/build_ward_overlaps.py
 
 persistence:
 	$(PYTHON) scripts/build_persistence.py
+	$(PYTHON) scripts/build_ward_overlaps.py
 
 test:
 	$(PYTHON) -m ruff check scripts tests

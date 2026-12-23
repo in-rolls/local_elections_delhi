@@ -1,0 +1,6 @@
+source_table,n_rows,reason,sha256
+data/release/2017/nota.parquet,272,NOTA tally,ec8c5826082b613b976511d29ab7c14b4eafacc7e55f078f34ad242e18f0ccfa
+data/release/2022/nota.parquet,250,NOTA tally,4deb36c8218abbdcfebbd4b94e766b3ecf0a77b24d8ba182fc0130aa08a938e0
+data/release/education/winners.parquet,794,"Linkage, profile or inference supplement",0c631bd549fd35a22e1594523ed713aefbc70aa480a8620824b6d9169fb9f7a4
+data/release/persistence/ward_links.parquet,272,"Linkage, profile or inference supplement",e1496d845855873e3e5a333408a9e6f372b6b58ab6a969eca9775ba08e46d18c
+data/release/persistence/wards_2007_2012.parquet,272,"Linkage, profile or inference supplement",379fb8663656fa8788b9941d1f935e754fe888429ddc147759f93edd5fe73f4a

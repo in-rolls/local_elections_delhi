@@ -42,6 +42,8 @@ def test_source_receipts_and_duplicate_alias():
         data = (ROOT / row["path"]).read_bytes()
         assert len(data) == row["bytes"]
         assert hashlib.sha256(data).hexdigest() == row["sha256"]
+    coverage = json.loads((ROOT / "data/extracted/2012/coverage.json").read_text())
+    assert coverage["sources_verified"] == len(rows)
     frame = json.loads((ROOT / "data/frame.json").read_text())
     ward = [row for row in frame if row["ward"] == 141]
     assert len(ward) == 2

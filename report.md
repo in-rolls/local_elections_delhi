@@ -49,6 +49,8 @@ Checked November 8, 2026. NOTA is excluded from candidate counts and retained se
 
 **2017:** Goyal's 2,810 rows consist of 2,538 candidates and 272 NOTA entries. The three SEC winner reports cover 270 wards; signed returns for the deferred polls in 16-N and 40-E complete the 272-ward cycle. All winner vote counts agree with Goyal. Candidate counts agree with the SEC lists in every ward after using the deferred return for 40-E, which lists ten candidates rather than the earlier list's nine. This checks roster sizes and winner results, not every losing candidate's vote count. The signed returns reconcile candidate-plus-NOTA totals of 24,820 and 26,032 in 16-N and 40-E.
 
+The candidate field `rank` preserves Goyal’s reported order in 2012 and 2017. Votes increase between consecutive ranks in wards 202 and 234 in 2012 and in 18-E in 2017. In 18-E, rank 2 has 2,809 votes and rank 3 has 6,401. The [SEC report](data/raw/2017/east_winner_runner_up.pdf) (page 2) gives 6,401 for the runner-up. Use `runner_up_votes` in the winners table for margins.
+
 **2022:** The OpenCity/TCPD file contains 1,349 actual candidates and 250 NOTA entries. All 1,599 entries are linked to the SEC's detailed Form 18 report, using election-specific ward and result order, with candidate-name checks. NOTA is matched separately. Reviewed exceptions handle Aya Nagar's erroneous ordering, a tied vote count in Shakur Basti, and the shortened name of Dhirender Kumar Bunty Gautam in the report. [The complete comparison](data/extracted/source_audit/candidate_results_2022.csv) preserves source text, order, counts, and PDF pages.
 
 The 2022 comparison identifies three vote-count disagreements:

@@ -33,6 +33,16 @@ TCPD_GRADUATE = {
 }
 
 
+def mask_ambiguous_profile(candidates):
+    # Both 42-N profiles match the family details of the Congress candidate.
+    # Keep transcription fields tied to their source row for review.
+    affected = candidates.ward.eq("42-N") & candidates["rank"].eq(2)
+    row = candidates.loc[affected, ["candidate_name", "party", "source_row"]]
+    if row.values.tolist() != [["GEETA DEVI", "AAP", 6260]]:
+        raise ValueError("Unexpected 42-N profile link")
+    candidates.loc[affected, ["age", "education", "graduate"]] = pd.NA
+
+
 def text_value(value):
     return str(value).strip() if pd.notna(value) else None
 
@@ -490,6 +500,7 @@ def build(root, upstream):
             raise ValueError("Candidate keys/categories invalid")
         if year == 2017:
             reconcile_parties(d, official, year)
+            mask_ambiguous_profile(d)
         winning = d[d.is_winner].merge(
             official,
             on=["year", "ward"],

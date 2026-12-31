@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+from results_2012 import parse_results, reconcile_names
 
 EDUCATION = {
     "Illiterate": 0,
@@ -186,6 +187,7 @@ def build(root, upstream):
     ]
     candidates = candidates[columns].sort_values(["ward", "rank"])
     reconcile_parties(candidates, official, 2012)
+    reconcile_names(candidates, parse_results(root))
     winners = winners.merge(profiles, on="ward", validate="one_to_one")
     varun = pd.read_csv(sources / "varun_datasetfull.tab", sep="\t")
     varun = varun[varun.year.eq(2012)].copy()

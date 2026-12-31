@@ -33,6 +33,26 @@ TCPD_GRADUATE = {
 }
 
 
+def reconcile_2017_ranks(candidates, official):
+    """Check the Anand Vihar workbook rows against the SEC runner-up report."""
+    mask = candidates.ward.eq("18-E") & candidates["rank"].isin([2, 3])
+    rows = candidates.loc[
+        mask, ["source_row", "rank", "candidate_name", "party", "votes"]
+    ]
+    if rows.sort_values("rank").values.tolist() != [
+        [5483, 2, "MANJU GUPTA", "AAP", 2809],
+        [5484, 3, "MAYURA JAIN", "INC", 6401],
+    ]:
+        raise ValueError("Unexpected 18-E source rows")
+    result = official.loc[
+        official.ward.eq("18-E"),
+        ["runner_up_name", "runner_up_party", "runner_up_votes"],
+    ]
+    if result.values.tolist() != [["MAYURA JAIN", "INDIAN NATIONAL CONGRESS", 6401]]:
+        raise ValueError("SEC evidence changed for 18-E")
+    candidates.loc[mask, "rank"] = rows["rank"].map({2: 3, 3: 2})
+
+
 def mask_ambiguous_profile(candidates):
     # Both 42-N profiles match the family details of the Congress candidate.
     # Keep transcription fields tied to their source row for review.
@@ -500,6 +520,7 @@ def build(root, upstream):
             raise ValueError("Candidate keys/categories invalid")
         if year == 2017:
             reconcile_parties(d, official, year)
+            reconcile_2017_ranks(d, official)
             mask_ambiguous_profile(d)
         winning = d[d.is_winner].merge(
             official,

@@ -7,7 +7,7 @@ Each year directory has `candidates.parquet` (one actual candidate), `winners.pa
 | Fields | Meaning and source |
 |---|---|
 | `year`, `ward` | Election year and election-specific ward identifier. 2017 uses the corporation suffix N/S/E. These are not longitudinal identifiers. |
-| `rank` | Source-reported result order; 2017 may have gaps because NOTA is excluded. In 2022 this is candidate order excluding NOTA, with Aya Nagar's erroneous ordering corrected. Ties need not share a rank. The 2007 order is checked to have nonincreasing votes. |
+| `rank` | Source-reported result order with corrections in [2012 ward 101 and 2017 ward 18-E](../../report.md). The 2017 order may have gaps because NOTA is excluded. In 2022 this is candidate order excluding NOTA, with Aya Nagar's erroneous ordering corrected. Ties need not share a rank. The 2007 order is checked to have nonincreasing votes. |
 | `candidate_name`, `party` | SEC name and full party name in 2007; Goyal in 2012/2017; OpenCity/TCPD in 2022. Later releases use standard abbreviations for recognized parties and retain other full names. |
 | `votes`, `votes_raw_compilation` | Vote count used in the release and, where applicable, the untouched compiled count. Winner values are checked against SEC results; documented source decisions may supersede compiled counts. Losing-candidate votes in 2012/2017 are not all independently verified. |
 | `rank_raw_compilation`, `report_order` | Untouched compiled position and SEC detailed-report order, respectively. The report includes NOTA in its ordering; the compilation puts NOTA last. |

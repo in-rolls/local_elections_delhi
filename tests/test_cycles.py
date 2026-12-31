@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pytest
+from build_cycles import reconcile_2017_ranks
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -146,3 +148,32 @@ def test_ambiguous_profile_keeps_raw_transcription_only():
     assert geeta.loc["AAP", "education_raw_goyal"] == "8th Pass"
     assert geeta.loc["INC", "education"] == "8th Pass"
     assert geeta.loc["INC", "age"] == 49
+
+
+def test_anand_vihar_and_2017_runner_up_votes():
+    candidates = pd.read_parquet(ROOT / "data/release/2017/candidates.parquet")
+    winners = pd.read_parquet(ROOT / "data/release/2017/winners.parquet")
+    official = pd.read_csv(ROOT / "data/extracted/2017/winner_runner_up.csv")
+    ranked = candidates.sort_values(["ward", "rank"])
+    assert not ranked.groupby("ward").votes.diff().gt(0).any()
+    second = ranked[ranked["rank"].eq(2)].set_index("ward")
+    pd.testing.assert_series_equal(
+        second.votes,
+        winners.set_index("ward").runner_up_votes.sort_index(),
+        check_names=False,
+    )
+    ward = ranked[ranked.ward.eq("18-E")]
+    assert ward[["rank", "source_row", "candidate_name", "votes"]].values.tolist() == [
+        [1, 5482, "GUNJAN GUPTA", 12963],
+        [2, 5484, "MAYURA JAIN", 6401],
+        [3, 5483, "MANJU GUPTA", 2809],
+        [4, 5485, "SUNITA KUMARI", 682],
+    ]
+    raw = ward.copy()
+    raw["rank"] = raw.source_row - 5481
+    with pytest.raises(ValueError, match="SEC evidence changed"):
+        reconcile_2017_ranks(raw, official[official.ward.ne("18-E")])
+    reconcile_2017_ranks(raw, official)
+    pd.testing.assert_frame_equal(raw, ward)
+    with pytest.raises(ValueError, match="Unexpected 18-E source rows"):
+        reconcile_2017_ranks(raw, official)

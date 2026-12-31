@@ -59,6 +59,20 @@ Checked November 8, 2026. NOTA is excluded from candidate counts and retained se
 
 The SEC lists exactly two Geeta Devis, one from each party. Its runner-up report identifies the AAP candidate with 8,709 votes. That leaves the INC candidate for the other row. The report does not independently establish her 1,553 votes. The [INC profile](https://www.myneta.info/delhi2017/candidate.php?candidate_id=1372) and [AAP profile](https://www.myneta.info/delhi2017/candidate.php?candidate_id=2738) both give the family name recorded for the Congress candidate in the SEC list. The workbook also repeats that candidate’s address, age and assets across the pair. We therefore leave the AAP candidate’s selected age, education and graduate indicator missing. The Congress candidate retains the shared values corroborated by her own profile. Both records’ raw fields remain attached to their original workbook rows and should not be used as individual background evidence. These changes leave all vote counts, winners’ identities, margins, reservations and sex codes unchanged.
 
+**2012 candidate names.** A [third-party mirror](https://indiaongo.in/wp-content/uploads/2016/07/mcd-elections-2012-results.pdf) of the 70-page corporation result sheet, retrieved December 30, 2026, supplies the complete ranked roster. The [archived PDF](data/raw/2012/results_mirror.pdf) and [extracted rows](data/extracted/2012/results_mirror.csv) retain the printed results. Run `python3 scripts/results_2012.py` to regenerate the CSV. The parser checks the file digest, all 2,423 consecutive within-ward ranks and all 272 vote totals. The mirror may be the compilation’s own source. Its agreement with the compilation alone cannot validate an entry.
+
+Ten nonwinner names differ because of merged cells, shifts or duplicates. The release uses the result names at the same ward, rank and vote count, checked against the SEC lists. The [review by workbook row](scripts/results_2012.py) preserves the original names. Other spelling variations are unchanged.
+
+| Ward | Report page | Changed ranks | SEC candidate list |
+|---|---:|---|---|
+| 6 | 19 | 3 | [Ram Srivastava](data/raw/2012/candidates/ward-6-ward-list-north_1.pdf) |
+| 79 | 38 | 4–8 | [Mohd. Irfan Qureshi, Noor Shams, Zaheer Ahmed, Sikandar Jamal and Gurdeep Singh Chawla](data/raw/2012/candidates/ward-79-ward-list-north_1.pdf) |
+| 129 | 49 | 6 | [Yogeshwari](data/raw/2012/candidates/ward-129-ward-list-south_1.pdf) |
+| 188 | 63 | 10 | [Nazukar Khan](data/raw/2012/candidates/ward-188-ward-list-south_1.pdf) |
+| 253 | 12 | 6–7 | [Satya Wati and Yadvesh Nandini](data/raw/2012/candidates/ward-253-ward-list-east_1.pdf) |
+
+Goyal rows 2619, 4766 and 4767 link education to different names. Their selected education and graduate fields are missing. The original education remains available. Row 3621’s linked profile already identifies Yogeshwari. These checks leave the original sex codes in place and do not independently verify them.
+
 The candidate field `rank` preserves Goyal’s reported order in 2012 and 2017. Votes increase between consecutive ranks in wards 202 and 234 in 2012 and in 18-E in 2017. In 18-E, rank 2 has 2,809 votes and rank 3 has 6,401. The [SEC report](data/raw/2017/east_winner_runner_up.pdf) (page 2) gives 6,401 for the runner-up. Use `runner_up_votes` in the winners table for margins.
 
 **2022:** The OpenCity/TCPD file contains 1,349 actual candidates and 250 NOTA entries. All 1,599 entries are linked to the SEC's detailed Form 18 report, using election-specific ward and result order, with candidate-name checks. NOTA is matched separately. Reviewed exceptions handle Aya Nagar's erroneous ordering, a tied vote count in Shakur Basti, and the shortened name of Dhirender Kumar Bunty Gautam in the report. [The complete comparison](data/extracted/source_audit/candidate_results_2022.csv) preserves source text, order, counts, and PDF pages.

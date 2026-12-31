@@ -182,3 +182,26 @@ def test_reviewed_party_codes(year, ward, source, selected):
     pd.testing.assert_frame_equal(raw, records)
     with pytest.raises(ValueError, match="Unexpected source"):
         reconcile_parties(raw, official, year)
+
+
+def test_mirror_and_shifted_candidate_names():
+    from results_2012 import NAME_REVIEW, parse_results, reconcile_names
+
+    results = parse_results(ROOT)
+    pd.testing.assert_frame_equal(
+        results, pd.read_csv(ROOT / "data/extracted/2012/results_mirror.csv")
+    )
+    records = pd.read_parquet(ROOT / "data/release/2012/candidates.parquet")
+    rows = records.set_index("goyal_excel_row")
+    assert rows.loc[3275, "candidate_name"] == "NOOR SHAMS"
+    assert rows.loc[3278, "candidate_name"] == "GURDEEP SINGH CHAWLA"
+    assert rows.loc[3621, "candidate_name"] == "YOGESHWARI"
+    assert rows.loc[[2619, 4766, 4767], "education"].isna().all()
+    assert rows.loc[[2619, 4766, 4767], "education_raw_goyal"].notna().all()
+    raw = records.copy()
+    mask = raw.goyal_excel_row.isin(NAME_REVIEW)
+    raw.loc[mask, "candidate_name"] = raw.loc[mask, "goyal_excel_row"].map(NAME_REVIEW)
+    with pytest.raises(ValueError, match="rank or votes"):
+        reconcile_names(raw, results[results.ward.ne(79)])
+    reconcile_names(raw, results)
+    pd.testing.assert_frame_equal(raw, records)

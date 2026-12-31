@@ -237,3 +237,29 @@ def test_2012_result_votes_match_every_rank():
         reconcile_votes(original, results[results.ward.ne(234)])
     reconcile_votes(original, results)
     pd.testing.assert_frame_equal(original, candidates)
+
+
+def test_nonwinner_parties_require_matching_result():
+    from results_2012 import PARTY_REVIEW, reconcile_nonwinner_parties
+
+    results = pd.read_csv(ROOT / "data/extracted/2012/results_mirror.csv")
+    candidates = pd.read_parquet(ROOT / "data/release/2012/candidates.parquet")
+    original = candidates.copy()
+    mask = original.goyal_excel_row.isin(PARTY_REVIEW)
+    assert candidates.loc[mask, "party"].tolist() == [
+        "SP",
+        "SP",
+        "IND",
+        "JKNC",
+        "RJD",
+        "JD(U)",
+        "BSP",
+        "IND",
+    ]
+    original.loc[mask, "party"] = original.loc[mask, "goyal_excel_row"].map(
+        PARTY_REVIEW
+    )
+    with pytest.raises(ValueError, match="Unconfirmed"):
+        reconcile_nonwinner_parties(original, results[results.ward.ne(103)])
+    reconcile_nonwinner_parties(original, results)
+    pd.testing.assert_frame_equal(original, candidates)

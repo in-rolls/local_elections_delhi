@@ -100,6 +100,33 @@ def reconcile_ranks(candidates, results):
     candidates.loc[source.index, "rank"] = ranks.to_numpy()
 
 
+def reconcile_votes(candidates, results):
+    # Both candidates named Munni must be matched by party and rank.
+    source = candidates.sort_values("goyal_excel_row")
+    source = source[source.goyal_excel_row.isin([4262, 4593, 4594])]
+    if source[["ward", "rank", "candidate_name", "party", "votes"]].values.tolist() != [
+        [202, 10, "SUNIL KUMAR", "IND", 135],
+        [234, 5, "MUNNI", "LJSP", 90],
+        [234, 6, "MUNNI", "IUML", 91],
+    ]:
+        raise ValueError("Unexpected source rows in 2012 vote review")
+    check = results.set_index(["ward", "rank"]).reindex(
+        pd.MultiIndex.from_frame(source[["ward", "rank"]])
+    )
+    if (
+        check.name.tolist() != source.candidate_name.tolist()
+        or check.party.tolist()
+        != ["INDEPENDENT", "LOK JAN SHAKTI PARTY", "INDIAN UNION MUSLIM LEAGUE"]
+    ):
+        raise ValueError("2012 vote review does not match name and party")
+    candidates.loc[source.index, "votes"] = check.votes.to_numpy()
+    ordered = candidates.sort_values(["ward", "rank"])
+    if not ordered.votes.reset_index(drop=True).equals(
+        results.sort_values(["ward", "rank"]).votes.reset_index(drop=True)
+    ):
+        raise ValueError("2012 vote counts differ from the full results")
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     parse_results(root).to_csv(

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import pyarrow.parquet as pq
-from build_release import EDUCATION
+from build_release import EDUCATION, reconcile_parties
 
 PARTY = {
     "SAMAJWADI PARTY": "SP",
@@ -31,6 +31,16 @@ TCPD_GRADUATE = {
     "Primary": 0,
     "Illetrate": 0,
 }
+
+
+def mask_ambiguous_profile(candidates):
+    # Both 42-N profiles match the family details of the Congress candidate.
+    # Keep transcription fields tied to their source row for review.
+    affected = candidates.ward.eq("42-N") & candidates["rank"].eq(2)
+    row = candidates.loc[affected, ["candidate_name", "party", "source_row"]]
+    if row.values.tolist() != [["GEETA DEVI", "AAP", 6260]]:
+        raise ValueError("Unexpected 42-N profile link")
+    candidates.loc[affected, ["age", "education", "graduate"]] = pd.NA
 
 
 def text_value(value):
@@ -488,6 +498,9 @@ def build(root, upstream):
             d["votes_raw_compilation"] = d.votes
         if d.duplicated(["year", "ward", "rank"]).any() or d.reservation.isna().any():
             raise ValueError("Candidate keys/categories invalid")
+        if year == 2017:
+            reconcile_parties(d, official, year)
+            mask_ambiguous_profile(d)
         winning = d[d.is_winner].merge(
             official,
             on=["year", "ward"],

@@ -5,7 +5,7 @@ The candidate key is `(year, ward, rank)`; the winner key is `(year, ward)`. Bot
 | Fields | Meaning and source |
 | --- | --- |
 | `year`, `ward`, `rank` | Election year, numeric ward ID, and reported candidate rank from Goyal; ward IDs normalized from mixed numeric/text cells. |
-| `candidate_name`, `party`, `votes` | Goyal's candidate name, party abbreviation, and votes. All winner vote counts checked against SEC. |
+| `candidate_name`, `party`, `votes` | Goyal's candidate name, party abbreviation, and votes. Ward 145 uses INLD from the SEC candidate list and result in place of IND (Goyal row 3776). All winner vote counts checked against SEC. |
 | `is_winner` | Reported rank equals 1. |
 | `reservation`, `quota` | SEC category G, W, SC, or SCW; quota is true for W/SCW. This describes the office, not the candidate's sex. |
 | `sex`, `sex_raw_goyal`, `gender_doubt`, `sex_source` | Best available M/F or null; untouched Goyal code and doubt flag; source is goyal, review_correct, or review_unresolved. Goyal's explicit doubt flags produce null outcomes. |

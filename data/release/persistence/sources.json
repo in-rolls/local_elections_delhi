@@ -5,7 +5,7 @@
   },
   {
     "path": "data/release/2012/winners.parquet",
-    "sha256": "4043259dbfc9d1017784015991bec70841f5a71211970aa7a2807c4058afd8bf"
+    "sha256": "ee64d1ab68fcecebb8c77a517b5a9fc9024578eab0f538c1916506a3d8073cca"
   },
   {
     "path": "data/extracted/2012/winner_runner_up.csv",

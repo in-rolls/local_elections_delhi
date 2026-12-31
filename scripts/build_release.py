@@ -23,6 +23,38 @@ EDUCATION = {
 }
 
 
+def reconcile_parties(candidates, official, year):
+    """Apply SEC evidence to the three disputed Goyal party codes."""
+    if year == 2012:
+        ward, name = 145, "SEEMA PANDIT"
+        expected = {1: ("IND", 9194)}
+        corrected = {1: "INLD"}
+        status, sec_party = "winner", "INDIAN NATIONAL LOK DAL"
+    elif year == 2017:
+        # The SEC list has two Geeta Devis, one each for AAP and INC.
+        # Its result identifies AAP as runner-up, leaving INC at rank 4.
+        ward, name = "42-N", "GEETA DEVI"
+        expected = {2: ("INC", 8709), 4: ("AAP", 1553)}
+        corrected = {2: "AAP", 4: "INC"}
+        status, sec_party = "runner_up", "AAM AADMI PARTY"
+    else:
+        raise ValueError("Unexpected election for Delhi party review")
+    mask = candidates.ward.eq(ward) & candidates.candidate_name.eq(name)
+    rows = candidates.loc[mask, ["rank", "party", "votes"]]
+    actual = {r.rank: (r.party, r.votes) for r in rows.itertuples()}
+    if len(rows) != len(expected) or actual != expected:
+        raise ValueError(f"Unexpected source rows for {year} ward {ward}")
+    result = official.loc[official.ward.eq(ward)]
+    if (
+        len(result) != 1
+        or result[f"{status}_name"].item() != name
+        or result[f"{status}_party"].item() != sec_party
+        or result[f"{status}_votes"].item() != expected[min(expected)][1]
+    ):
+        raise ValueError(f"SEC evidence changed for {year} ward {ward}")
+    candidates.loc[mask, "party"] = rows["rank"].map(corrected)
+
+
 def build(root, upstream):
     pins = json.loads((root / "data/upstream_manifest.json").read_text())
     for row in pins:
@@ -153,6 +185,7 @@ def build(root, upstream):
         "profile_url",
     ]
     candidates = candidates[columns].sort_values(["ward", "rank"])
+    reconcile_parties(candidates, official, 2012)
     winners = winners.merge(profiles, on="ward", validate="one_to_one")
     varun = pd.read_csv(sources / "varun_datasetfull.tab", sep="\t")
     varun = varun[varun.year.eq(2012)].copy()

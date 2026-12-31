@@ -137,3 +137,12 @@ def test_detailed_results_and_signed_return_reconciliation():
     assert totals.loc[236, "report_minus_sum"] == 1
     assert totals.report_minus_sum.ne(0).sum() == 1
     assert totals.signed_minus_sum.dropna().ne(0).sum() == 1
+
+
+def test_ambiguous_profile_keeps_raw_transcription_only():
+    d = pd.read_parquet(ROOT / "data/release/2017/candidates.parquet")
+    geeta = d[d.ward.eq("42-N") & d.candidate_name.eq("GEETA DEVI")].set_index("party")
+    assert geeta.loc["AAP", ["age", "education", "graduate"]].isna().all()
+    assert geeta.loc["AAP", "education_raw_goyal"] == "8th Pass"
+    assert geeta.loc["INC", "education"] == "8th Pass"
+    assert geeta.loc["INC", "age"] == 49

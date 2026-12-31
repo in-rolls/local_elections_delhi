@@ -155,3 +155,30 @@ def test_restore_rejects_changed_remote_before_writing(tmp_path, monkeypatch):
         )
     assert not (tmp_path / "data/raw/source.pdf").exists()
     assert not (tmp_path / "data/source_manifest.jsonl").exists()
+
+
+@pytest.mark.parametrize(
+    "year, ward, source, selected",
+    [
+        (2012, 145, {1: "IND"}, {1: "INLD"}),
+        (2017, "42-N", {2: "INC", 4: "AAP"}, {2: "AAP", 4: "INC"}),
+    ],
+)
+def test_reviewed_party_codes(year, ward, source, selected):
+    from build_release import reconcile_parties
+
+    records = pd.read_parquet(ROOT / f"data/release/{year}/candidates.parquet")
+    official = pd.read_csv(ROOT / f"data/extracted/{year}/winner_runner_up.csv")
+    mask = records.ward.eq(ward) & records["rank"].isin(selected)
+    assert records.loc[mask].set_index("rank").party.to_dict() == selected
+    if year == 2012:
+        winners = pd.read_parquet(ROOT / "data/release/2012/winners.parquet")
+        assert winners.loc[winners.ward.eq(145), "party"].item() == "INLD"
+    raw = records.copy()
+    raw.loc[mask, "party"] = records.loc[mask, "rank"].map(source)
+    with pytest.raises(ValueError, match="SEC evidence"):
+        reconcile_parties(raw, official[official.ward.ne(ward)], year)
+    reconcile_parties(raw, official, year)
+    pd.testing.assert_frame_equal(raw, records)
+    with pytest.raises(ValueError, match="Unexpected source"):
+        reconcile_parties(raw, official, year)

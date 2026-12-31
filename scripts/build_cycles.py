@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 import pyarrow.parquet as pq
-from build_release import EDUCATION
+from build_release import EDUCATION, reconcile_parties
 
 PARTY = {
     "SAMAJWADI PARTY": "SP",
@@ -488,6 +488,8 @@ def build(root, upstream):
             d["votes_raw_compilation"] = d.votes
         if d.duplicated(["year", "ward", "rank"]).any() or d.reservation.isna().any():
             raise ValueError("Candidate keys/categories invalid")
+        if year == 2017:
+            reconcile_parties(d, official, year)
         winning = d[d.is_winner].merge(
             official,
             on=["year", "ward"],

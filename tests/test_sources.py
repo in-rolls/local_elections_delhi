@@ -219,3 +219,21 @@ def test_2012_consecutive_result_ranks():
         reconcile_ranks(original, results[results.ward.ne(101)])
     reconcile_ranks(original, results)
     pd.testing.assert_frame_equal(original, candidates)
+
+
+def test_2012_result_votes_match_every_rank():
+    from results_2012 import reconcile_votes
+
+    results = pd.read_csv(ROOT / "data/extracted/2012/results_mirror.csv")
+    candidates = pd.read_parquet(ROOT / "data/release/2012/candidates.parquet")
+    assert candidates.votes.sum() == 6155826
+    original = candidates.copy()
+    original.loc[original.goyal_excel_row.isin([4262, 4593, 4594]), "votes"] = [
+        135,
+        90,
+        91,
+    ]
+    with pytest.raises(ValueError, match="name and party"):
+        reconcile_votes(original, results[results.ward.ne(234)])
+    reconcile_votes(original, results)
+    pd.testing.assert_frame_equal(original, candidates)

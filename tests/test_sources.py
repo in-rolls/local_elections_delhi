@@ -205,3 +205,17 @@ def test_mirror_and_shifted_candidate_names():
         reconcile_names(raw, results[results.ward.ne(79)])
     reconcile_names(raw, results)
     pd.testing.assert_frame_equal(raw, records)
+
+
+def test_2012_consecutive_result_ranks():
+    from results_2012 import reconcile_ranks
+
+    results = pd.read_csv(ROOT / "data/extracted/2012/results_mirror.csv")
+    candidates = pd.read_parquet(ROOT / "data/release/2012/candidates.parquet")
+    assert candidates["rank"].eq(candidates.groupby("ward").cumcount() + 1).all()
+    original = candidates.copy()
+    original.loc[original.goyal_excel_row.isin([3430, 3431]), "rank"] += 1
+    with pytest.raises(ValueError, match="does not match"):
+        reconcile_ranks(original, results[results.ward.ne(101)])
+    reconcile_ranks(original, results)
+    pd.testing.assert_frame_equal(original, candidates)

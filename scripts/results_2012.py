@@ -85,6 +85,21 @@ def reconcile_names(candidates, results):
     candidates.loc[reject, "education_source"] = "unresolved_name"
 
 
+def reconcile_ranks(candidates, results):
+    # Ward 101 skips rank 4. Match on candidate and votes without using rank.
+    mask = candidates.goyal_excel_row.isin([3430, 3431])
+    source = candidates.loc[mask].sort_values("goyal_excel_row")
+    if source[["ward", "rank"]].values.tolist() != [[101, 5], [101, 6]]:
+        raise ValueError("Unexpected ranks in ward 101")
+    lookup = results.loc[results.ward.eq(101)].set_index(["name", "votes"])
+    ranks = lookup["rank"].reindex(
+        pd.MultiIndex.from_frame(source[["candidate_name", "votes"]])
+    )
+    if ranks.tolist() != [4, 5]:
+        raise ValueError("Ward 101 result does not match the two candidates")
+    candidates.loc[source.index, "rank"] = ranks.to_numpy()
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     parse_results(root).to_csv(

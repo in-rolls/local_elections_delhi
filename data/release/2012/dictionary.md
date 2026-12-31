@@ -4,7 +4,7 @@ The candidate key is `(year, ward, rank)`; the winner key is `(year, ward)`. Bot
 
 | Fields | Meaning and source |
 | --- | --- |
-| `year`, `ward`, `rank` | Election year, numeric ward ID, and reported candidate rank from Goyal; ward IDs normalized from mixed numeric/text cells. |
+| `year`, `ward`, `rank` | Election year, numeric ward ID, and reported candidate rank from Goyal except in ward 101 (rows 3430 and 3431 use result ranks 4 and 5 instead of 5 and 6). For joins to older releases use `goyal_excel_row`. Ward IDs normalized from mixed numeric/text cells. |
 | `candidate_name`, `party`, `votes` | Goyal's candidate name, party abbreviation, and votes. Ward 145 uses INLD from the SEC candidate list and result in place of IND (Goyal row 3776). Ten nonwinner names use the [mirrored result sheet](../../raw/2012/results_mirror.pdf), checked against SEC candidate lists. The [review](../../../scripts/results_2012.py) preserves the original names by workbook row. All winner vote counts checked against SEC. |
 | `is_winner` | Reported rank equals 1. |
 | `reservation`, `quota` | SEC category G, W, SC, or SCW; quota is true for W/SCW. This describes the office, not the candidate's sex. |

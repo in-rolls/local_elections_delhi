@@ -11,6 +11,7 @@ import pandas as pd
 from results_2012 import (
     parse_results,
     reconcile_names,
+    reconcile_nonwinner_parties,
     reconcile_ranks,
     reconcile_votes,
 )
@@ -196,6 +197,7 @@ def build(root, upstream):
     reconcile_names(candidates, results)
     reconcile_ranks(candidates, results)
     reconcile_votes(candidates, results)
+    reconcile_nonwinner_parties(candidates, results)
     winners = winners.merge(profiles, on="ward", validate="one_to_one")
     varun = pd.read_csv(sources / "varun_datasetfull.tab", sep="\t")
     varun = varun[varun.year.eq(2012)].copy()

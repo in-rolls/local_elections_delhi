@@ -79,7 +79,24 @@ The candidate field `rank` otherwise preserves Goyal’s reported order in 2012 
 
 Votes still increase between consecutive ranks in 18-E in 2017. In 18-E, rank 2 has 2,809 votes and rank 3 has 6,401. The [SEC report](data/raw/2017/east_winner_runner_up.pdf) (page 2) gives 6,401 for the runner-up. Use `runner_up_votes` in the winners table for margins.
 
-**2022:** The OpenCity/TCPD file contains 1,349 actual candidates and 250 NOTA entries. All 1,599 entries are linked to the SEC's detailed Form 18 report, using election-specific ward and result order, with candidate-name checks. NOTA is matched separately. Reviewed exceptions handle Aya Nagar's erroneous ordering, a tied vote count in Shakur Basti, and the shortened name of Dhirender Kumar Bunty Gautam in the report. [The complete comparison](data/extracted/source_audit/candidate_results_2022.csv) preserves source text, order, counts, and PDF pages.
+### 2012 nonwinner party codes
+
+After aligning candidate ranks, eight additional nonwinner party codes disagree with the [ranked results](data/extracted/2012/results_mirror.csv) and SEC lists. Each changed record matches on name, ward, rank and votes, and each name is unique in that ward. The table preserves the original abbreviation by workbook row. The profile links for these candidates have not been independently verified.
+
+| SEC list | Result page | Workbook rows | Original → selected |
+|---|---:|---:|---|
+| [61](data/raw/2012/candidates/ward-61-ward-list-north_1.pdf) | 34 | 3141 | IND → SP |
+| [103](data/raw/2012/candidates/ward-103-ward-list-south_1.pdf) | 44 | 3446, 3447 | IND → SP, SP → IND |
+| [182](data/raw/2012/candidates/ward-182-ward-list-south_1.pdf) | 62 | 4084 | IND → JKNC (Jammu & Kashmir National Conference) |
+| [204](data/raw/2012/candidates/ward-204-ward-list-south_1.pdf) | 67 | 4287 | RLD → RJD |
+| [207](data/raw/2012/candidates/ward-207-ward-list-south_1.pdf) | 69 | 4345 | IND → JD(U) |
+| [227](data/raw/2012/candidates/ward-227-ward-list-east_1.pdf) | 5 | 4540, 4541 | IND → BSP, BSP → IND |
+
+One discrepancy remains open. For Sushila in [ward 151](data/raw/2012/candidates/ward-151-ward-list-north_1.pdf), the SEC lists Communist Party of India with the hammer, sickle and star symbol. The result sheet also says Communist Party of India, while the workbook gives CPM. We retain the workbook code pending clarification.
+
+### 2022 results
+
+The OpenCity/TCPD file contains 1,349 actual candidates and 250 NOTA entries. All 1,599 entries are linked to the SEC's detailed Form 18 report, using election-specific ward and result order, with candidate-name checks. NOTA is matched separately. Reviewed exceptions handle Aya Nagar's erroneous ordering, a tied vote count in Shakur Basti, and the shortened name of Dhirender Kumar Bunty Gautam in the report. [The complete comparison](data/extracted/source_audit/candidate_results_2022.csv) preserves source text, order, counts, and PDF pages.
 
 The 2022 comparison identifies three vote-count disagreements:
 

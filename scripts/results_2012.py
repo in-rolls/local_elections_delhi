@@ -127,6 +127,49 @@ def reconcile_votes(candidates, results):
         raise ValueError("2012 vote counts differ from the full results")
 
 
+# Workbook rows, with their original party codes, identified by comparing
+# the ranked returns with each ward's SEC nomination list.
+PARTY_REVIEW = {
+    3141: "IND",
+    3446: "IND",
+    3447: "SP",
+    4084: "IND",
+    4287: "RLD",
+    4345: "IND",
+    4540: "IND",
+    4541: "BSP",
+}
+PARTY_CODES = {
+    "SAMAJWADI PARTY": "SP",
+    "INDEPENDENT": "IND",
+    "JAMMU & KASHMIR NATIONAL CONFERENCE": "JKNC",
+    "RASHTRIYA JANATA DAL": "RJD",
+    "JANATA DAL (UNITED)": "JD(U)",
+    "BAHUJAN SAMAJ PARTY": "BSP",
+}
+
+
+def reconcile_nonwinner_parties(candidates, results):
+    mask = candidates.goyal_excel_row.isin(PARTY_REVIEW)
+    source = candidates.loc[mask]
+    if (
+        len(source) != len(PARTY_REVIEW)
+        or source.set_index("goyal_excel_row").party.to_dict() != PARTY_REVIEW
+        or source.is_winner.any()
+    ):
+        raise ValueError("Unexpected nonwinner party source")
+    key = pd.MultiIndex.from_frame(source[["ward", "rank", "votes"]])
+    matches = results.set_index(["ward", "rank", "votes"]).reindex(key)
+    codes = matches.party.map(PARTY_CODES)
+    if (
+        matches.name.tolist() != source.candidate_name.str.strip().tolist()
+        or codes.isna().any()
+        or (codes.to_numpy() == source.party.to_numpy()).any()
+    ):
+        raise ValueError("Unconfirmed 2012 nonwinner party change")
+    candidates.loc[mask, "party"] = codes.to_numpy()
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     parse_results(root).to_csv(

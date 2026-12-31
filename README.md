@@ -69,3 +69,7 @@ The catalog's `where` column maps source fields to lists of accepted values.
 Every source row must be selected exactly once within its table. Where the local
 tier differs from the national code, `tier_source` retains the original value.
 See the national repository's `docs/state_repositories.md` for the vocabulary.
+
+## Assembly reference
+
+The [2013 nomination snapshot](data/reference/assembly/2013/) supports checks across offices. It preserves all 1,748 papers separately from municipal candidacies.

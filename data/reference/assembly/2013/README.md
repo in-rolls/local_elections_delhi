@@ -1,0 +1,9 @@
+# Assembly nomination papers, November 16, 2013
+
+A supplementary reference for checking municipal candidates against state election filings. These rows are excluded from the municipal catalog.
+
+The [Chief Electoral Officer summary](https://ceodelhi.gov.in/OnlineERMS/WriteReadData/A02CandDtls.pdf) was obtained December 30, 2026 from a researcher-supplied copy. A [Wayback capture](https://web.archive.org/web/20140115033534/http://www.ceodelhi.gov.in:80/OnlineERMS/WriteReadData/A02CandDtls.pdf) was identified through the [availability response](availability.json). The snapshot was rate limited during automated retrieval. The original includes residential addresses, omitted here. Verify the downloaded file against SHA-256 `dd1b0ea016acdd7e73737a3f4c1077f19d120789f66d177be4cd9ed03bfa4662`.
+
+From the repository root with Poppler and Python 3.10 or later, run `python3 scripts/assembly_2013.py /path/to/A02CandDtls.pdf`. The [CSV](papers.csv) records PDF page, statewide serial, local serial, Assembly constituency number, printed candidate name, party abbreviation, sex code and age. The final column counts papers sharing the same constituency, name, party, sex and age. Those fields do not uniquely identify a person. Keep the source sex codes M, F and O. All fields are populated. Page 21 skips local serial 3 in constituency 64. Statewide serials are consecutive.
+
+The [Election Commission](https://www.eci.gov.in/faq/1/1) permits up to four nomination papers per candidate in a constituency. Of 1,124 field combinations, 790 occur once, 142 twice, 94 three times and 98 four times. Papers 659 and 660 on page 61 both list Vikram Badhwar, AAAP, 44, in Chandni Chowk. By contrast, Jai Parkash appears with two ages and two parties in Sadar Bazar on pages 58–59. A name can describe multiple people. Filings can also be withdrawn or rejected. Use election results for the final contestants.

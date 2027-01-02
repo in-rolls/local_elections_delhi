@@ -40,7 +40,7 @@ Goyal's three text-valued ward IDs are converted to integers. The SEC's ward 240
 
 ## Reproduce
 
-Python 3.11+, Poppler (`pdftotext`), and the packages in `requirements.txt` are needed. An existing data environment can be used.
+Python 3.14+, Poppler (`pdftotext`), and the packages in `requirements.txt` are needed. An existing data environment can be used.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -61,7 +61,7 @@ relative to this repository. See this repository's source descriptions for cover
 their checksums and reasons for separate treatment.
 
 Run `make year-first OUT=/path/to/new-directory` with the national
-`local_elections` package on the Python path. Use Python 3.12+ and the national
+`local_elections` package on the Python path. Use Python 3.14+ and the national
 PyArrow pin (23.0.1). For a source checkout, set
 `PYTHONPATH=/path/to/local_elections/src` before running Make.
 The export runs offline and requires a new output directory.
